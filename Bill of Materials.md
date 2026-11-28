@@ -1,4 +1,6 @@
 # C64c-switchless-kernal-select Bill of Materials
+<img src="images/module-parts.jpg" width="800">
+
 ## PCB Components
 | Quantity | Comment | Designator | Footprint | Manufacturer Part | Manufacturer | Supplier Part | Supplier |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
