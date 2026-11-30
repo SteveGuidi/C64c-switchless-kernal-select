@@ -11,16 +11,16 @@ This repo contains the module schematics, bill of materials, and gerber files so
 ## Operation
 For the Commodore 64, both the `RESET` and `RESTORE` signals are considered active when they are in a "low" or logical 0 state.  `RESET` becomes active momentarily when the computer power-cycles, and `RESTORE` becomes active while the key is pressed.  The kernal replacement module monitors these signals and uses a flip-flop to capture and store an output state `S`:
 
-- if `RESET` transitions from active to inactive and `RESTORE` is simultaneously inactive, then `S` is stored with the logical 1 state
-- if `RESET` transitions from active to inactive and `RESTORE` is simultaneously active, then `S` is stored with the logical 0 state
-- The inactive to active state transition for `RESET` does not change the output state of `S`.
+- if `RESET` transitions from logical 0 to logical 1 (system reset complete) and `RESTORE` is simultaneously at logical 1, then `S` is stored with the logical 1 state
+- if `RESET` transitions from logical 0 to logical 1 (system reset complete) and `RESTORE` is simultaneously at logical 0 (key pressed), then `S` is stored with the logical 0 state
+- The logical 1 to logical 0 state transition for `RESET` does not change the output state of `S`.
 
 The value of `S` is used as the input for `A14` on the EPROM, thus selecting the lower 16KB when `S` is 0 (`RESTORE` held on power cycle) or the upper 16KB when `S` is 1.
 
 Since the SN74HC74N flip flop simultaneously outputs both `S` and its complement `S#`, the module can leverage these signals to indicate which ROM is selected by illuminating a different color of a multicolor LED (e.g. RED when `S` is 1 and BLUE when `S#` is 1).
 
 ## Assembly and Installation
-This module requires modification to the C64C system board.  At least two wires must be soldered to the board, and depeneding on your hardware configuration, the kernal/BASIC ROM may need to be desoldered from the system board.  I have opted to install a socket in the kernal/BASIC ROM footprint and two pin headers where wires will be connected, thus allowing for a flexible/no-soldering installation when the module needs removal.  These steps are illustrated below and may be omitted as desired.
+This module requires modification to the C64C system board.  At least two wires must be soldered to the board, and depeneding on your hardware configuration, the kernal/BASIC ROM may need to be desoldered from the system board.  I have opted to install a socket in the kernal/BASIC ROM footprint and two pin headers where wires will be connected, thus allowing for a flexible/no-soldering solution for when the module needs removal.  These steps are illustrated below and may be omitted as desired.
 
 ### ROM Selection
 The ROM that is selected when the `RESTORE` key is NOT held during a power cycle must be placed in the high page of memory of the 27C256-compatible.  Please review the [Operation](#Operation) section for an overview of how the ROM bank selection signals are created.  For my installation, I prepared an EPROM with the stock 251913-01 ROM in the low/first 16KB and a version that replaces the kernal code with JiffyDOS in the high/upper 16KB.  This has the effect of using the JiffyDOS-enabled kernal on power cycle when the `RESTORE` key is not pressed.
@@ -39,7 +39,7 @@ For a tutorial on preparing a multi-kernal image and writing the image to an EPR
 
 <img src="images/module-installation-2.jpg" width="700">
 
-5. Reinstall resistor R17 as depicted or use a new resistor of the same value if the resistor leads are too small.  NOTE: I have intentionally not specified the resistor value or included it in the [Bill of Materials](Bill%20of%20Materials.md) as the factory-installed resistor from my machine differs in value from the one listed in the schematics.
+5. Reinstall resistor R17 as depicted or use a new resistor of the same value if the resistor leads are too small.  NOTE: I have intentionally not specified the resistor value or listed it in the [Bill of Materials](Bill%20of%20Materials.md) as the factory-installed resistor from my machine differs in value from the one listed in the schematics.
 
 <img src="images/module-installation-3.jpg" width="700">
 
@@ -51,7 +51,7 @@ For a tutorial on preparing a multi-kernal image and writing the image to an EPR
 
 <img src="images/module-installation-5.jpg" width="700">
 
-8. Solder wires to the `RESET` and `RESTORE` signal points that are identified in previous steps (if pin headers are not installed).  Note the `RESET` and `RESTORE` pads on the module as this the where the other ends of each signal wire connects to.
+8. Solder wires to the `RESET` and `RESTORE` signal points that are identified in previous steps (if pin headers are not installed).  Identify the `RESET` and `RESTORE` pads on the module as this the where the other ends of each signal wire connects to.
 
 <img src="images/module-installed.jpg" width="700">
 
