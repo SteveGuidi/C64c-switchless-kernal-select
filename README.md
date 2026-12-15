@@ -11,7 +11,7 @@ This repo contains the module schematics, bill of materials, and gerber files so
 ## Operation
 For the Commodore 64, both the `RESET` and `RESTORE` signals are considered active when they are in a "low" or logical 0 state.  `RESET` becomes active momentarily when the computer power-cycles, and `RESTORE` becomes active while the key is pressed.  The kernal replacement module monitors these signals and uses a flip-flop to capture and store an output state `S`:
 
-- if `RESET` transitions from logical 0 to logical 1 (system reset complete) and `RESTORE` is simultaneously at logical 1, then `S` is stored with the logical 1 state
+- if `RESET` transitions from logical 0 to logical 1 (system reset complete) and `RESTORE` is simultaneously at logical 1 (key not pressed), then `S` is stored with the logical 1 state
 - if `RESET` transitions from logical 0 to logical 1 (system reset complete) and `RESTORE` is simultaneously at logical 0 (key pressed), then `S` is stored with the logical 0 state
 - The logical 1 to logical 0 state transition for `RESET` does not change the output state of `S`.
 
