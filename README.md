@@ -58,7 +58,7 @@ For a tutorial on preparing a multi-kernal image and writing the image to an EPR
 ### Power LED Replacement
 As noted in the [Operation](#Operation) section, the module uses the `S` and `S#` signals to drive an optional common-cathode RGB LED and replacement computer power light.  The LED outputs are located on the module PCB and are labelled `S` and `S#` for the LED color pins, and `LED-` for the LED's common pin.  Please review the Operation section to determine when these signals are active and allocate the red/green/blue colors accordingly.
 
-A 2kΩ resistor (R2) on the module PCB limits the LED current between 1mA and 1.5mA (assuming forward voltages between 2.0V and 3.0V), and may be changed as needed.  Note that the SN74HC74N drives the LED _directly_ from the `S` and `S#` pins and thus a maximum output current of approximately 4mA is in effect (source: [datasheet](https://www.ti.com/lit/ds/symlink/sn74hc74.pdf)).
+A 2kΩ resistor (R1) on the module PCB limits the LED current between 1mA and 1.5mA (assuming forward voltages between 2.0V and 3.0V), and may be changed as needed.  Note that the SN74HC74N drives the LED _directly_ from the `S` and `S#` pins and thus a maximum output current of approximately 4mA is in effect (source: [datasheet](https://www.ti.com/lit/ds/symlink/sn74hc74.pdf)).
 
 ---
 Shield: [![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa]
